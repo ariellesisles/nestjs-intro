@@ -43,9 +43,12 @@ export class GoogleAuthenticationService implements OnModuleInit {
         idToken: googleTokenDto.token,
         audience: this.jwtConfiguration.googleClientId,
       });
-     
+
+      console.log('loginTicket', loginTicket);
+
       //2. Extract payload
       const payload = loginTicket.getPayload();
+      console.log('payload', payload);
       if (!payload) {
         throw new UnauthorizedException('Invalid Google token payload');
       }
@@ -63,6 +66,7 @@ export class GoogleAuthenticationService implements OnModuleInit {
 
       //3. Find user in the database using the GoogleId
       const user = await this.usersService.findOneByGoogleId(googleId);
+      console.log('user---', user);
 
       if (user) {
         // 4. If googleId exists generate token
@@ -77,12 +81,14 @@ export class GoogleAuthenticationService implements OnModuleInit {
         lastName: lastName ?? '',
       });
 
+      console.log('newUser', newUser);
+
       if (newUser) {
-        return this.generateTokenProvider.generateTokens(user);
+        return this.generateTokenProvider.generateTokens(newUser);
       }
     } catch (err) {
       // 6. throw UnAuthorized exception
-      throw new UnauthorizedException(err);
+      throw new UnauthorizedException(err, { description: 'test' });
     }
   }
 }
