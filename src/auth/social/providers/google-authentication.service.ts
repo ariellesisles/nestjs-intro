@@ -37,36 +37,52 @@ export class GoogleAuthenticationService implements OnModuleInit {
   }
 
   public async authenticate(googleTokenDto: GoogleTokenDto) {
-    //verify google token sent by user
-    const loginTicket = await this.oauthClient.verifyIdToken({
-      idToken: googleTokenDto.token,
-      audience: this.jwtConfiguration.googleClientId,
-    });
+    try {
+      //1. Verify google token sent by user
+      const loginTicket = await this.oauthClient.verifyIdToken({
+        idToken: googleTokenDto.token,
+        audience: this.jwtConfiguration.googleClientId,
+      });
+     
+      //2. Extract payload
+      const payload = loginTicket.getPayload();
+      if (!payload) {
+        throw new UnauthorizedException('Invalid Google token payload');
+      }
 
-    console.log('loginTicket:', loginTicket);
+      const {
+        email,
+        sub: googleId,
+        given_name: firstName,
+        family_name: lastName,
+      } = payload;
 
-    //extract payload
-    const payload = loginTicket.getPayload();
-    if (!payload) {
-      throw new UnauthorizedException('Invalid Google token payload');
+      if (!email) {
+        throw new UnauthorizedException('Google token is missing email');
+      }
+
+      //3. Find user in the database using the GoogleId
+      const user = await this.usersService.findOneByGoogleId(googleId);
+
+      if (user) {
+        // 4. If googleId exists generate token
+        return this.generateTokenProvider.generateTokens(user);
+      }
+
+      //5. If not exists create new user and then generate tokens
+      const newUser = await this.usersService.createGoogleUser({
+        googleId,
+        email,
+        firstName: firstName ?? '',
+        lastName: lastName ?? '',
+      });
+
+      if (newUser) {
+        return this.generateTokenProvider.generateTokens(user);
+      }
+    } catch (err) {
+      // 6. throw UnAuthorized exception
+      throw new UnauthorizedException(err);
     }
-
-    const {
-      email,
-      sub: googleId,
-      given_name: firstName,
-      family_name: lastName,
-    } = payload;
-
-    // find user in the database using the GoogleId
-    const user = await this.usersService.findOneByGoogleId(googleId);
-
-    if (user) {
-      // If googleId exists generate token
-      return this.generateTokenProvider.generateTokens(user);
-    }
-    // if not exists create new user and then generate tokens
-
-    // throw UnAuthorized exception
   }
 }
