@@ -9,24 +9,28 @@ import { Repository } from 'typeorm';
 import { CreateUsersDto } from '../dto/create-users.dto';
 import { UserResponseDto } from '../dto/user-response.dto';
 import { UserCreateProvider } from './user-create.provider';
+import { FindOneByGoogleIdProvider } from './find-one-by-google-id.provider';
 /**
  * Users Service
  */
 @Injectable()
 export class UsersService {
   private readonly logger = new Logger(UsersService.name);
-
   /**
-   *
+   * Inject Repository(userRepository)
+   * and
+   * Providers (userCreateManyProvider, userCreateProvider, findOneByGoogleIdProvider)
    * @param userRepository
    * @param userCreateManyProvider
    * @param userCreateProvider
+   * @param findOneByGoogleIdProvider
    */
   constructor(
     @InjectRepository(User)
     private readonly userRepository: Repository<User>,
     private readonly userCreateManyProvider: UserCreateManyProvider,
     private readonly userCreateProvider: UserCreateProvider,
+    private readonly findOneByGoogleIdProvider: FindOneByGoogleIdProvider,
   ) {}
 
   /**
@@ -94,5 +98,9 @@ export class UsersService {
       throw Exceptions.notFound('User', email);
     }
     return result;
+  }
+
+  public async findOneByGoogleId(googleId: string) {
+    return this.findOneByGoogleIdProvider.findOneByGoogleId(googleId);
   }
 }
