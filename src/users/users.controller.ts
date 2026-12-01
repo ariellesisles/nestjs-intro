@@ -25,7 +25,6 @@ import { type AuthenticatedRequest } from './interfaces/authenticated-request.in
 /**
  * Users Controller
  */
-@UseInterceptors(ClassSerializerInterceptor)
 @ApiTags('Users')
 @Controller('users')
 export class UsersController {
@@ -110,6 +109,7 @@ export class UsersController {
   @ApiResponse({ status: 400, description: 'Bad Request / Validation failed' })
   @ApiResponse({ status: 409, description: 'Email already in use' })
   @ApiResponse({ status: 500, description: 'Unexpected error' })
+  @UseInterceptors(ClassSerializerInterceptor)
   public createUser(
     @Body() createUserDto: CreateUserDto,
   ): Promise<UserResponseDto> {

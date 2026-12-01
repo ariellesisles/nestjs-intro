@@ -1,7 +1,7 @@
 ## get users
 
 GET http://localhost:3000/users
-
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjIyLCJlbWFpbCI6Imp1bWVsc2lzbGVzQGdtYWlsLmNvbSIsImlhdCI6MTc5NjExMjgxNCwiZXhwIjoxNzk2MTE2NDE0LCJhdWQiOiJsb2NhaG9zdDozMDAwIiwiaXNzIjoibG9jYWhvc3Q6MzAwMCJ9.uQh4ILAJijbvvXZTX4A-d2crAvRii0_jqgRZ0CquZ6U
 
 GET http://localhost:3000/users/123
 
