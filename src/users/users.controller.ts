@@ -7,6 +7,7 @@ import {
   Patch,
   Post,
   Query,
+  Req,
   UseInterceptors,
 } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
@@ -15,11 +16,11 @@ import { GetUsersQueryDto } from './dto/get-users-query.dto';
 import { PatchUserDto } from './dto/patch-user.dto';
 import { UsersService } from './providers/users.service';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { User } from './user.entity';
 import { CreateUsersDto } from './dto/create-users.dto';
 import { UserResponseDto } from './dto/user-response.dto';
 import { Auth } from '../auth/decorators/auth.decorator';
 import { AuthType } from '../auth/enums/auth-type.enum';
+import { type AuthenticatedRequest } from './interfaces/authenticated-request.interface';
 
 /**
  * Users Controller
@@ -49,6 +50,22 @@ export class UsersController {
   public getUsers(@Query() getUsersQueryDto: GetUsersQueryDto) {
     console.log(getUsersQueryDto);
     return this.usersService.findAll(getUsersQueryDto);
+  }
+
+  @Get('me')
+  @Auth(AuthType.Bearer)
+  @ApiOperation({ summary: 'Get authenticated user profile' })
+  @ApiResponse({
+    status: 200,
+    description: 'Authenticated user fetched successfully',
+    type: UserResponseDto,
+  })
+  @ApiResponse({ status: 401, description: 'Unauthorized' })
+  public async getMe(
+    @Req() req: AuthenticatedRequest,
+  ): Promise<UserResponseDto> {
+    const userId = Number(req.user.sub);
+    return this.usersService.findOneById(userId);
   }
 
   /**
