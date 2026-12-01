@@ -42,8 +42,11 @@ export class User {
     nullable: false,
     select: false,
   })
-  @Column({ type: 'varchar', length: 255, nullable: false, select: false })
-  password: string;
+  @Column({ type: 'varchar', length: 255, nullable: true, select: false })
+  password?: string;
+
+  @Column({ type: 'varchar', nullable: true })
+  googleId?: string;
 
   @OneToMany(() => Post, (post) => post.author)
   posts: Post[];
