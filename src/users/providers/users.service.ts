@@ -10,6 +10,8 @@ import { CreateUsersDto } from '../dto/create-users.dto';
 import { UserResponseDto } from '../dto/user-response.dto';
 import { UserCreateProvider } from './user-create.provider';
 import { FindOneByGoogleIdProvider } from './find-one-by-google-id.provider';
+import { CreateGoogleUserProvider } from './create-google-user.provider';
+import { GoogleUser } from '../interfaces/google-user.interface';
 /**
  * Users Service
  */
@@ -19,11 +21,14 @@ export class UsersService {
   /**
    * Inject Repository(userRepository)
    * and
-   * Providers (userCreateManyProvider, userCreateProvider, findOneByGoogleIdProvider)
+   * Providers (
+   * userCreateManyProvider, userCreateProvider,
+   * findOneByGoogleIdProvider, createGoogleProvider)
    * @param userRepository
    * @param userCreateManyProvider
    * @param userCreateProvider
    * @param findOneByGoogleIdProvider
+   * @param createGoogleProvider
    */
   constructor(
     @InjectRepository(User)
@@ -31,6 +36,7 @@ export class UsersService {
     private readonly userCreateManyProvider: UserCreateManyProvider,
     private readonly userCreateProvider: UserCreateProvider,
     private readonly findOneByGoogleIdProvider: FindOneByGoogleIdProvider,
+    private readonly createGoogleUserProvider: CreateGoogleUserProvider,
   ) {}
 
   /**
@@ -102,5 +108,9 @@ export class UsersService {
 
   public async findOneByGoogleId(googleId: string) {
     return this.findOneByGoogleIdProvider.findOneByGoogleId(googleId);
+  }
+
+  public async createGoogleUser(googleUser: GoogleUser) {
+    return this.createGoogleUserProvider.createGoogleUser(googleUser);
   }
 }

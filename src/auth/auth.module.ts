@@ -14,7 +14,14 @@ import { GoogleAuthenticationService } from './social/providers/google-authentic
 
 @Module({
   controllers: [AuthController, GoogleAuthenticationController],
-  providers: [AuthService, PasswordService, GenerateTokensProvider, SignInProvider, RefreshTokensProvider, GoogleAuthenticationService],
+  providers: [
+    AuthService,
+    PasswordService,
+    GenerateTokensProvider,
+    SignInProvider,
+    RefreshTokensProvider,
+    GoogleAuthenticationService,
+  ],
   exports: [AuthService],
   imports: [
     forwardRef(() => UsersModule),

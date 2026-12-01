@@ -10,6 +10,7 @@ import { UserCreateManyProvider } from './providers/user-create-many.provider';
 import { UserCreateProvider } from './providers/user-create.provider';
 import { JwtModule } from '@nestjs/jwt';
 import { FindOneByGoogleIdProvider } from './providers/find-one-by-google-id.provider';
+import { CreateGoogleUserProvider } from './providers/create-google-user.provider';
 import jwtConfig from '../auth/config/jwt.config';
 
 @Module({
@@ -20,6 +21,7 @@ import jwtConfig from '../auth/config/jwt.config';
     UserCreateManyProvider,
     UserCreateProvider,
     FindOneByGoogleIdProvider,
+    CreateGoogleUserProvider,
   ],
   exports: [UsersService, PasswordService],
   imports: [
