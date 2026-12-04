@@ -23,7 +23,6 @@ import { JwtModule } from '@nestjs/jwt';
 import { AuthenticationGuard } from './auth/guards/authentication/authentication.guard';
 import { AccessTokenGuard } from './auth/guards/access-token/access-token.guard';
 import { DataResponseInterceptor } from './common/interceptors/data-response/data-response.interceptor';
-import { S3Service } from './s3/s3.service';
 import s3Config from './s3/config/s3.config';
 import { S3Module } from './s3/s3.module';
 import { UploadFile } from './s3/upload-file.entity';
