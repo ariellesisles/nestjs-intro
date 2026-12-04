@@ -15,17 +15,6 @@ import { AuthType } from '../auth/enums/auth-type.enum';
 export class S3Controller {
   constructor(private readonly s3Service: S3Service) {}
 
-  //   @Post('upload')
-  //   @Auth(AuthType.None)
-  //   @UseInterceptors(FileInterceptor('file'))
-  //   public async uploadFile(@UploadedFile() file?: Express.Multer.File) {
-  //     if (!file) {
-  //       throw new BadRequestException('File is required under form field "file"');
-  //     }
-
-  //     const key = `uploads/${Date.now()}-${file.originalname}`;
-  //     return this.s3Service.uploadObject(key, file.buffer, file.mimetype);
-  //   }
   @Post('upload')
   @Auth(AuthType.None)
   @UseInterceptors(FileInterceptor('file'))
@@ -33,11 +22,9 @@ export class S3Controller {
     if (!file) {
       throw new BadRequestException('File is required under form field "file"');
     }
-    const key = `uploads/${Date.now()}-${file.originalname}`;
-    return this.s3Service.uploadObject(key, file.buffer, file.mimetype);
+    return this.s3Service.uploadAndSave(file);
   }
 
-  
   @Post('test-upload')
   @Auth(AuthType.None)
   @UseInterceptors(FileInterceptor('file'))

@@ -26,6 +26,7 @@ import { DataResponseInterceptor } from './common/interceptors/data-response/dat
 import { S3Service } from './s3/s3.service';
 import s3Config from './s3/config/s3.config';
 import { S3Module } from './s3/s3.module';
+import { UploadFile } from './s3/upload-file.entity';
 
 const ENV = process.env.NODE_ENV;
 
@@ -62,7 +63,7 @@ const ENV = process.env.NODE_ENV;
         autoLoadEntities: configService.getOrThrow<boolean>(
           'database.autoLoadEntities',
         ),
-        entities: [User, Post, MetaOption, Tag],
+        entities: [User, Post, MetaOption, Tag, UploadFile],
       }),
     }),
     S3Module,
@@ -74,7 +75,6 @@ const ENV = process.env.NODE_ENV;
     { provide: APP_GUARD, useClass: AuthenticationGuard }, // Implement Application-wide Guard
     { provide: APP_INTERCEPTOR, useClass: DataResponseInterceptor }, // Implement Application-wide Interceptor
     AccessTokenGuard,
-    S3Service,
   ],
 })
 export class AppModule {}

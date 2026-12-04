@@ -7,5 +7,6 @@ export default registerAs('s3', () => {
     awsSecretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
     s3Endpoint: process.env.S3_ENDPOINT,
     s3Bucket: process.env.S3_BUCKET,
+    cloudFrontUrl: process.env.CLOUDFRONT_URL
   };
 });
