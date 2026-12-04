@@ -18,6 +18,10 @@ async function bootstrap() {
    * Enable Cors
    */
   app.enableCors({ origin: 'http://localhost:3500', credentials: true });
+
+  /**
+   * listen to port
+   */
   await app.listen(process.env.PORT ?? 3000);
 }
 void bootstrap();

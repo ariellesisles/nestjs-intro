@@ -1,10 +1,9 @@
 POST http://localhost:3000/users
 CONTENT-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjIyLCJlbWFpbCI6Imp1bWVsc2lzbGVzQGdtYWlsLmNvbSIsImlhdCI6MTc5NjExMjgxNCwiZXhwIjoxNzk2MTE2NDE0LCJhdWQiOiJsb2NhaG9zdDozMDAwIiwiaXNzIjoibG9jYWhvc3Q6MzAwMCJ9.uQh4ILAJijbvvXZTX4A-d2crAvRii0_jqgRZ0CquZ6U{
-    {
-    "firstName": "test",
+ {
+    "firstName": "dae",
     "lastName": "Doe",
-    "email":"ariellesisles@gmail.com",
+    "email":"dae@gmail.com",
     "password": "P@ssw0rd"
 }
 

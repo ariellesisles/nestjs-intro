@@ -15,13 +15,14 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { databaseConfig } from './config/database.config';
 import appConfig from './config/app.config';
 import environmentValidation from './config/environment.validation';
-import { APP_FILTER, APP_GUARD } from '@nestjs/core';
+import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { GlobalExceptionFilter } from './common/filters/global-exception.filter';
 import { PaginationModule } from './common/pagination/pagination.module';
 import jwtConfig from './auth/config/jwt.config';
 import { JwtModule } from '@nestjs/jwt';
 import { AuthenticationGuard } from './auth/guards/authentication/authentication.guard';
 import { AccessTokenGuard } from './auth/guards/access-token/access-token.guard';
+import { DataResponseInterceptor } from './common/interceptors/data-response/data-response.interceptor';
 
 const ENV = process.env.NODE_ENV;
 
@@ -66,11 +67,8 @@ const ENV = process.env.NODE_ENV;
   providers: [
     AppService,
     { provide: APP_FILTER, useClass: GlobalExceptionFilter }, // Application-wide Exception handling
-    {
-      // Implement Application-wide Guard
-      provide: APP_GUARD,
-      useClass: AuthenticationGuard,
-    },
+    { provide: APP_GUARD, useClass: AuthenticationGuard }, // Implement Application-wide Guard
+    { provide: APP_INTERCEPTOR, useClass: DataResponseInterceptor }, // Implement Application-wide Interceptor
     AccessTokenGuard,
   ],
 })
