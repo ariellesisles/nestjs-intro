@@ -16,4 +16,9 @@ export default Joi.object({
   JWT_ACCESS_TOKEN_TTL: Joi.string().required(),
   JWT_REFRESH_TOKEN_TTL: Joi.string().required(),
   API_VERSION: Joi.string().required(),
+  AWS_REGION: Joi.string().required(),
+  AWS_ACCESS_KEY_ID: Joi.string().required(),
+  AWS_SECRET_ACCESS_KEY: Joi.string().required(),
+  S3_ENDPOINT: Joi.string().required(),
+  S3_BUCKET: Joi.string().required(),
 });

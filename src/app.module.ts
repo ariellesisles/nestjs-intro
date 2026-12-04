@@ -23,6 +23,9 @@ import { JwtModule } from '@nestjs/jwt';
 import { AuthenticationGuard } from './auth/guards/authentication/authentication.guard';
 import { AccessTokenGuard } from './auth/guards/access-token/access-token.guard';
 import { DataResponseInterceptor } from './common/interceptors/data-response/data-response.interceptor';
+import { S3Service } from './s3/s3.service';
+import s3Config from './s3/config/s3.config';
+import { S3Module } from './s3/s3.module';
 
 const ENV = process.env.NODE_ENV;
 
@@ -38,7 +41,7 @@ const ENV = process.env.NODE_ENV;
     ConfigModule.forRoot({
       isGlobal: true, // ConfigModule will be available to all modules
       envFilePath: !ENV ? '.env' : `.env.${ENV}`,
-      load: [appConfig, databaseConfig],
+      load: [appConfig, databaseConfig, s3Config],
       validationSchema: environmentValidation,
     }),
     //Enable jwtConfig
@@ -62,6 +65,7 @@ const ENV = process.env.NODE_ENV;
         entities: [User, Post, MetaOption, Tag],
       }),
     }),
+    S3Module,
   ], // import all the module in your nestJS
   controllers: [AppController],
   providers: [
@@ -70,6 +74,7 @@ const ENV = process.env.NODE_ENV;
     { provide: APP_GUARD, useClass: AuthenticationGuard }, // Implement Application-wide Guard
     { provide: APP_INTERCEPTOR, useClass: DataResponseInterceptor }, // Implement Application-wide Interceptor
     AccessTokenGuard,
+    S3Service,
   ],
 })
 export class AppModule {}

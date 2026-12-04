@@ -1,0 +1,22 @@
+@baseUrl = http://localhost:3000
+@flociUrl = http://localhost:4566
+@bucket = floci
+
+### Upload a file through NestJS S3Controller
+# @name uploadResponse
+POST {{baseUrl}}/s3/upload
+Content-Type: multipart/form-data; boundary=boundary
+
+--boundary
+Content-Disposition: form-data; name="file"; filename="sample.txt"
+Content-Type: text/plain
+
+Hello from httpYac + NestJS + Floci
+--boundary--
+
+### Verify object directly in Floci using the returned key
+@uploadedKey = {{uploadResponse.response.body.key}}
+GET {{flociUrl}}/{{bucket}}/{{uploadedKey}}
+
+### Clean up test object in Floci
+DELETE {{flociUrl}}/{{bucket}}/{{uploadedKey}}
